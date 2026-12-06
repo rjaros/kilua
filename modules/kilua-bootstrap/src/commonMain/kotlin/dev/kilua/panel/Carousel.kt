@@ -58,31 +58,6 @@ internal data class CarouselItem(
  * Carousel component.
  */
 public interface ICarousel : ITag<HTMLDivElement> {
-    //
-    // Additional functions are required because @Composable functions
-    // can't have default parameters.
-    //
-
-    /**
-     * Adds a carousel item.
-     * @param content the content of the item
-     */
-    @Composable
-    public fun item(
-        content: @Composable IDiv.() -> Unit
-    )
-
-    /**
-     * Adds a carousel item.
-     * @param caption the caption of the item
-     * @param content the content of the item
-     */
-    @Composable
-    public fun item(
-        caption: String,
-        content: @Composable IDiv.() -> Unit
-    )
-
     /**
      * Adds a carousel item.
      * @param caption the caption of the item
@@ -91,8 +66,8 @@ public interface ICarousel : ITag<HTMLDivElement> {
      */
     @Composable
     public fun item(
-        caption: String?,
-        description: String?,
+        caption: String? = null,
+        description: String? = null,
         content: @Composable IDiv.() -> Unit
     )
 
@@ -139,30 +114,6 @@ public open class Carousel(
      * The native Bootstrap carousel instance.
      */
     protected var carouselInstance: Bootstrap.Carousel? = null
-
-    /**
-     * Adds a carousel item.
-     * @param content the content of the item
-     */
-    @Composable
-    public override fun item(
-        content: @Composable IDiv.() -> Unit
-    ) {
-        item(null, null, content)
-    }
-
-    /**
-     * Adds a carousel item.
-     * @param caption the caption of the item
-     * @param content the content of the item
-     */
-    @Composable
-    public override fun item(
-        caption: String,
-        content: @Composable IDiv.() -> Unit
-    ) {
-        item(caption, null, content)
-    }
 
     /**
      * Adds a carousel item.

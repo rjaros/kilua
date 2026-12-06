@@ -55,29 +55,6 @@ internal data class AccordionItem(
  * Accordion component.
  */
 public interface IAccordion : ITag<HTMLDivElement> {
-    //
-    // Additional functions are required because @Composable functions
-    // can't have default parameters.
-    //
-
-    /**
-     * Adds an accordion item.
-     * @param content the content of the item
-     */
-    @Composable
-    public fun item(content: @Composable IDiv.() -> Unit)
-
-    /**
-     * Adds an accordion item.
-     * @param label the label of the item
-     * @param content the content of the item
-     */
-    @Composable
-    public fun item(
-        label: String,
-        content: @Composable IDiv.() -> Unit
-    )
-
     /**
      * Adds an accordion item.
      * @param label the label of the item
@@ -86,8 +63,8 @@ public interface IAccordion : ITag<HTMLDivElement> {
      */
     @Composable
     public fun item(
-        label: String?,
-        icon: String?,
+        label: String? = null,
+        icon: String? = null,
         content: @Composable IDiv.() -> Unit
     )
 }
@@ -104,30 +81,6 @@ public open class Accordion(
 
     internal val items = mutableStateMapOf<Int, AccordionItem>()
     internal var itemsOrderList: List<Int> by mutableStateOf(emptyList())
-
-    /**
-     * Adds an accordion item.
-     * @param content the content of the item
-     */
-    @Composable
-    public override fun item(
-        content: @Composable IDiv.() -> Unit
-    ) {
-        item(null, null, content)
-    }
-
-    /**
-     * Adds an accordion item.
-     * @param label the label of the item
-     * @param content the content of the item
-     */
-    @Composable
-    public override fun item(
-        label: String,
-        content: @Composable IDiv.() -> Unit
-    ) {
-        item(label, null, content)
-    }
 
     /**
      * Adds an accordion item.
