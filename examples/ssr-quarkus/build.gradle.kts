@@ -42,7 +42,7 @@ kotlin {
         }
         binaries.executable()
         compilerOptions {
-            target.set("es2015")
+            target.set("es2020")
         }
     }
     wasmJs {
@@ -63,7 +63,7 @@ kotlin {
         }
         binaries.executable()
         compilerOptions {
-            target.set("es2015")
+            target.set("es2020")
         }
     }
     applyDefaultHierarchyTemplate()
