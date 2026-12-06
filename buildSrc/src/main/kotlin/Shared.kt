@@ -8,7 +8,6 @@ import org.gradle.jvm.toolchain.JavaLanguageVersion
 import org.gradle.plugins.signing.Sign
 import org.gradle.plugins.signing.SigningExtension
 import org.jetbrains.dokka.gradle.DokkaExtension
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.dsl.kotlinExtension
@@ -53,7 +52,6 @@ fun KotlinMultiplatformExtension.kotlinJsTargets(withNode: Boolean = true) {
     }
 }
 
-@OptIn(ExperimentalWasmDsl::class)
 fun KotlinMultiplatformExtension.kotlinWasmTargets(withNode: Boolean = true) {
     wasmJs {
         useEsModules()

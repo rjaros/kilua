@@ -47,7 +47,7 @@ internal external class RsupProgressPromiseOptions : JsAny {
     var waitAnimation: Boolean?
 }
 
-@kotlin.js.JsName("Progress")
+@JsName("Progress")
 internal external class RsupProgress(options: RsupProgressOptions) {
     val isInProgress: Boolean
     fun setOptions(options: RsupProgressOptions)

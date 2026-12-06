@@ -191,7 +191,7 @@ public inline fun <reified T : Any, E : Any> IComponent.tabulatorRemoteRef(
     noinline content: @Composable ITabulator<T>.() -> Unit = {}
 ): TabulatorRemote<T> {
     val optionsState = remember(options.toString()) {
-        val (url, _) = serviceManager.requireCall(function)
+        val [url, _] = serviceManager.requireCall(function)
         val rpcUrlPrefix = globalThis.jsGet("rpc_url_prefix")
         val urlPrefix: String = if (rpcUrlPrefix != undefinedOrNull) "$rpcUrlPrefix/" else ""
         options.copy(
@@ -261,7 +261,7 @@ public inline fun <reified T : Any, E : Any> IComponent.tabulatorRemote(
     noinline content: @Composable ITabulator<T>.() -> Unit = {}
 ) {
     val optionsState = remember(options.toString()) {
-        val (url, _) = serviceManager.requireCall(function)
+        val [url, _] = serviceManager.requireCall(function)
         val rpcUrlPrefix = globalThis.jsGet("rpc_url_prefix")
         val urlPrefix: String = if (rpcUrlPrefix != undefinedOrNull) "$rpcUrlPrefix/" else ""
         options.copy(
@@ -311,7 +311,7 @@ public suspend fun <T : Any, E : Any> getDataForTabulatorRemote(
     filters: String?,
     sorters: String?
 ): JsArray<out JsAny> {
-    val (url, method) = serviceManager.requireCall(function)
+    val [url, method] = serviceManager.requireCall(function)
     val callAgent = CallAgent()
     val state = stateFunction?.invoke()?.let { stringify(it.toJsString()) }
     val r = callAgent.jsonRpcCall(

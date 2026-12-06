@@ -98,7 +98,7 @@ internal fun PatternMask.toJs(): PatternMaskOptionsJs {
         if (self.definitions != null) this.definitions = self.definitions
         if (self.blocks != null) {
             this.blocks = obj {
-                self.blocks.forEach { (def, options) ->
+                self.blocks.forEach { [def, options] ->
                     jsSet(def, options.toJs())
                 }
             }

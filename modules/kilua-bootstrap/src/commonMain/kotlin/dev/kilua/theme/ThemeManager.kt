@@ -92,12 +92,12 @@ public object ThemeManager {
             } else {
                 document.documentElement.setAttribute("data-bs-theme", theme.value)
             }
-            matchMedia(MediaQuery("(prefers-color-scheme: dark)")).addEventHandler(EventType<Event>("change"), {
+            matchMedia(MediaQuery("(prefers-color-scheme: dark)")).addEventHandler(EventType<Event>("change")) {
                 val storedTheme = getStoredTheme() ?: Theme.Auto
                 if (storedTheme == Theme.Auto) {
                     document.documentElement.setAttribute("data-bs-theme", getPreferredTheme().value)
                 }
-            })
+            }
         }
     }
 

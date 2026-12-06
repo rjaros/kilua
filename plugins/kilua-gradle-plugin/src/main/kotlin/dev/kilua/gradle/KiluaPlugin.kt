@@ -36,7 +36,6 @@ import org.gradle.api.provider.Provider
 import org.gradle.api.tasks.Copy
 import org.gradle.api.tasks.Sync
 import org.gradle.api.tasks.bundling.Jar
-import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 import org.jetbrains.kotlin.gradle.plugin.KotlinPlatformType
 import org.jetbrains.kotlin.gradle.targets.js.NpmVersions
@@ -77,7 +76,6 @@ public abstract class KiluaPlugin : Plugin<Project> {
                 }
             }
             // Workaround https://github.com/WebAssembly/binaryen/issues/8594
-            @OptIn(ExperimentalWasmDsl::class)
             plugins.withType(BinaryenPlugin::class.java) {
                 extensions.findByType(BinaryenEnvSpec::class.java)?.version?.set(kiluaVersions["binaryen"])
             }
@@ -359,7 +357,7 @@ public abstract class KiluaPlugin : Plugin<Project> {
                     it.eachFile { fileCopyDetails ->
                         if (cssNames.any { fileCopyDetails.file.toString().replace('\\', '/').endsWith(it) }) {
                             fileCopyDetails.path = fileCopyDetails.file.relativeTo(nodeModulesDir).toString()
-                        } else if (fileCopyDetails.name.equals("main.bundle.js")) {
+                        } else if (fileCopyDetails.name == "main.bundle.js") {
                             fileCopyDetails.filter {
                                 it.replace(
                                     Regex("""([a-zA-Z0-9_]+)=await\(import\("node:url"\)\),([a-zA-Z0-9_]+)=new URL\(([a-zA-Z0-9_]+)\(([a-zA-Z0-9_]+)\),([a-zA-Z0-9_]+)\.([a-zA-Z0-9_]+)\)\.href"""),

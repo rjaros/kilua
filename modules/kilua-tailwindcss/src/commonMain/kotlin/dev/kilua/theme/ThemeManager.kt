@@ -93,7 +93,7 @@ public object ThemeManager {
             } else {
                 document.documentElement.classList.remove(ClassName("dark"))
             }
-            matchMedia(MediaQuery("(prefers-color-scheme: dark)")).addEventHandler(EventType<Event>("change"), {
+            matchMedia(MediaQuery("(prefers-color-scheme: dark)")).addEventHandler(EventType<Event>("change")) {
                 val storedTheme = getStoredTheme() ?: Theme.Auto
                 if (storedTheme == Theme.Auto) {
                     if (getPreferredTheme() == Theme.Dark) {
@@ -102,7 +102,7 @@ public object ThemeManager {
                         document.documentElement.classList.remove(ClassName("dark"))
                     }
                 }
-            })
+            }
         }
     }
 

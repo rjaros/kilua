@@ -321,9 +321,7 @@ public open class Select(
         return children.flatMap { child ->
             when (child) {
                 is Optgroup -> {
-                    child.children.mapNotNull { subChild ->
-                        subChild as? Option
-                    }
+                    child.children.filterIsInstance<Option>()
                 }
 
                 is Option -> {

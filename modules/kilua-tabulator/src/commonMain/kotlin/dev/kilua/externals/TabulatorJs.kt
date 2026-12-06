@@ -33,7 +33,7 @@ import kotlin.js.JsModule
 /**
  * JavaScript Tabulator component.
  */
-@kotlin.js.JsName("TabulatorFull")
+@JsName("TabulatorFull")
 public open external class TabulatorJs(element: HTMLElement, options: JsAny?) : JsAny {
     public val columnManager: JsAny
     public val rowManager: JsAny

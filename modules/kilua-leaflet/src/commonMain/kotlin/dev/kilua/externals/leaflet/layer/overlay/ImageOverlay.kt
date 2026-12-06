@@ -27,12 +27,7 @@ package dev.kilua.externals.leaflet.layer.overlay
 import dev.kilua.externals.leaflet.geo.LatLng
 import dev.kilua.externals.leaflet.geo.LatLngBounds
 import dev.kilua.externals.leaflet.layer.Layer
-import dev.kilua.externals.leaflet.layer.Layer.InteractiveLayerOptions
 import dev.kilua.externals.leaflet.layer.overlay.ImageOverlay.ImageOverlayOptions
-import web.html.HTMLImageElement
-import kotlin.js.JsAny
-import kotlin.js.JsModule
-import kotlin.js.definedExternally
 
 /**
  * Used to load and display a single image over specific bounds of the map.

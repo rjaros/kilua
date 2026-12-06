@@ -33,7 +33,7 @@ import kotlin.js.JsModule
 @JsModule("tabulator-tables")
 internal external object TabulatorTablesJs : JsAny {
 
-    @kotlin.js.JsName("TabulatorFull")
+    @JsName("TabulatorFull")
     class TabulatorFull(element: HTMLElement, options: JsAny?) : TabulatorJs
 
 }

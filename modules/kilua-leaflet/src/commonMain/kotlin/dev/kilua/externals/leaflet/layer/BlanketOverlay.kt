@@ -23,10 +23,6 @@
 
 package dev.kilua.externals.leaflet.layer
 
-import kotlin.js.JsAny
-import kotlin.js.JsModule
-import kotlin.js.definedExternally
-
 /**
  * Represents an HTML element that covers the entire surface of the map.
  */

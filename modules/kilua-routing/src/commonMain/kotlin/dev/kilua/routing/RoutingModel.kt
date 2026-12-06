@@ -64,7 +64,7 @@ public class RoutingModel(
                 route.paths.forEach { pathSegment ->
                     val segment = prefix + pathSegment
                     val resultMeta = mergeMetadataWithDefault(route.meta, parentMeta, defaultMeta)
-                    results.put(segment, resultMeta)
+                    results[segment] = resultMeta
                     if (!route.childRoutes.isNullOrEmpty()) {
                         val metaForChildren = mergeMetadataWithParent(route.meta, parentMeta)
                         processPaths(segment, route.childRoutes, metaForChildren, results)

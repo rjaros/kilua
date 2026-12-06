@@ -37,11 +37,14 @@ import io.realworld.model.User
 import js.array.JsArray
 import js.array.toList
 import js.json.parse
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -84,6 +87,9 @@ class ConduitManager : TokenProvider {
                     saveJwtToken(user.token!!)
                     processAction(ConduitAction.AppLoaded)
                 } catch (e: Exception) {
+                    if (e is CancellationException) {
+                        ensureActive()
+                    }
                     console.log("Invalid JWT Token")
                     deleteJwtToken()
                     processAction(ConduitAction.AppLoaded)
@@ -229,6 +235,9 @@ class ConduitManager : TokenProvider {
                 processAction(ConduitAction.ShowArticleCommets(articleComments.await()))
                 processAction(ConduitAction.ArticlePage)
             } catch (e: Exception) {
+                if (e is CancellationException) {
+                    currentCoroutineContext().ensureActive()
+                }
                 console.log(e.message)
             }
         }
@@ -282,6 +291,9 @@ class ConduitManager : TokenProvider {
                 selectFeed(feedType, null, user)
                 processAction(ConduitAction.ProfilePage(feedType))
             } catch (e: Exception) {
+                if (e is CancellationException) {
+                    currentCoroutineContext().ensureActive()
+                }
                 console.log(e.message)
             }
         }
@@ -320,6 +332,9 @@ class ConduitManager : TokenProvider {
                 }
                 processAction(ConduitAction.ArticlesLoaded(articleDto.articles, articleDto.articlesCount))
             } catch (e: Exception) {
+                if (e is CancellationException) {
+                    currentCoroutineContext().ensureActive()
+                }
                 console.log(e.message)
             }
         }

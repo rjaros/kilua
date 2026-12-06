@@ -35,7 +35,7 @@ import kotlin.js.JsAny
  */
 public class I18n(vararg localeData: Pair<String, JsAny>) : LocaleChangeListener {
 
-    private val localeMap: Map<String, Gettext> = localeData.associate { (locale, data) ->
+    private val localeMap: Map<String, Gettext> = localeData.associate { [locale, data] ->
         val poFile = try {
             data.jsGet("default")!!.toString()
         } catch (e: Throwable) {

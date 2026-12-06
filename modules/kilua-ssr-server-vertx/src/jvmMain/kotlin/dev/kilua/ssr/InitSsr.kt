@@ -117,7 +117,7 @@ private fun externalizeURI(requestUri: URI, headers: Map<String, String>): URI {
         ?: headers.get("X-Forwarded-Scheme")
         ?: requestUri.getScheme()
 
-    val (forwardedHost, forwardedHostOptionalPort) =
+    val [forwardedHost, forwardedHostOptionalPort] =
         dividePort(headers.get("X-Forwarded-Host") ?: requestUri.getHost())
 
     val fallbackPort = requestUri.getPort().let { explicitPort ->

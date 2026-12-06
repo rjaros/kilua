@@ -61,7 +61,7 @@ public class Parameters private constructor(public val raw: String, public val m
                 .groupBy({ it.first() }) { it.last() }
                 .mapValues {
                     it.value.filter { it.isNotEmpty() }
-                }.mapValues { (_, values) ->
+                }.mapValues { [_, values] ->
                     values.map { it.percentEncode() }
                 }.filter { it.value.isNotEmpty() }
 
@@ -94,7 +94,7 @@ public class Parameters private constructor(public val raw: String, public val m
 
         private fun String.percentEncode(): String {
             var encoded = this
-            for ((replaced, value) in reservedCharacters) {
+            for ([replaced, value] in reservedCharacters) {
                 encoded = encoded.replace(replaced, value)
             }
             return encoded
@@ -102,7 +102,7 @@ public class Parameters private constructor(public val raw: String, public val m
 
         private fun String.percentDecode(): String {
             var decoded = this
-            for ((value, replacement) in reservedCharacters) {
+            for ([value, replacement] in reservedCharacters) {
                 decoded = decoded.replace(value, replacement)
             }
             return decoded

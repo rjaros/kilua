@@ -410,7 +410,7 @@ class App : Application() {
                 )
 
                 tabPanel(draggableTabs = true) {
-                    tabs2.forEach { (title, icon, content) ->
+                    tabs2.forEach { [title, icon, content] ->
                         tab(title, icon) {
                             content()
                         }

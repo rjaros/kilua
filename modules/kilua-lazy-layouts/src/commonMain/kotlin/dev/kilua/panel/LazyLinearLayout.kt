@@ -17,15 +17,9 @@
  */
 package dev.kilua.panel
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.derivedStateOf
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.Snapshot
 import dev.kilua.core.IComponent
-import dev.kilua.html.Div
-import dev.kilua.html.IDiv
 import dev.kilua.html.div
 
 @Composable
@@ -47,7 +41,7 @@ internal fun IComponent.lazyLinearLayout(
     }
 
     var visibleEndIndex: Int? = null
-    for ((i, loader) in loaders.withIndex()) {
+    for ([i, loader] in loaders.withIndex()) {
         for (item in loader.items) {
             key(item.key) {
                 div {

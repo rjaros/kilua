@@ -26,8 +26,6 @@ package dev.kilua.externals.leaflet.geo
 
 import dev.kilua.externals.leaflet.geometry.Bounds
 import dev.kilua.externals.leaflet.geometry.Point
-import kotlin.js.JsAny
-import kotlin.js.JsNumber
 
 /** An object with methods for projecting geographical coordinates onto a flat surface and back. */
 public external interface Projection : JsAny {

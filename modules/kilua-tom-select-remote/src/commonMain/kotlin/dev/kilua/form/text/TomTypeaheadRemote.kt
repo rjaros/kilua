@@ -34,6 +34,9 @@ import dev.kilua.utils.KiluaScope
 import js.array.ReadonlyArray
 import js.array.toJsArray
 import js.json.stringify
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
@@ -188,7 +191,7 @@ internal suspend fun <T : Any> getOptionsForTomTypeaheadRemote(
     requestFilter: (suspend Request.() -> Unit)?,
     query: String?
 ): List<String> {
-    val (url, method) = serviceManager.requireCall(function)
+    val [url, method] = serviceManager.requireCall(function)
     val callAgent = CallAgent()
     val state = stateFunction?.invoke()?.let { stringify(it.toJsString()) }
     val queryParam = query?.let { stringify(it.toJsString()) }
@@ -201,6 +204,9 @@ internal suspend fun <T : Any> getOptionsForTomTypeaheadRemote(
         )
         RpcSerialization.plain.decodeFromString(ListSerializer(String.serializer()), result)
     } catch (e: Exception) {
+        if (e is CancellationException) {
+            currentCoroutineContext().ensureActive()
+        }
         console.error(e.message)
         emptyList()
     }

@@ -140,7 +140,7 @@ public object LeafletObjectFactory {
     public fun layersObject(tileLayers: Map<String, TileLayer<*>>): JsAny =
         tileLayers
             .entries
-            .fold(obj {}) { acc, (name, layer) ->
+            .fold(obj {}) { acc, [name, layer] ->
                 acc.jsSet(name, layer)
                 acc
             }

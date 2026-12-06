@@ -24,14 +24,9 @@
 
 package dev.kilua.externals.leaflet.dom
 
-import dev.kilua.externals.leaflet.dom.DomUtil.setPosition
 import dev.kilua.externals.leaflet.geometry.Point
 import web.dom.Element
 import web.html.HTMLElement
-import kotlin.js.JsAny
-import kotlin.js.JsModule
-import kotlin.js.JsNumber
-import kotlin.js.definedExternally
 
 /**
  * Utility functions to work with the [DOM](https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model)

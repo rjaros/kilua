@@ -111,7 +111,6 @@ public open class PropertyDelegate(
     ): ManagedPropertyDelegateProvider<T> =
         ManagedPropertyDelegateProvider(null, name, notifyFunction, null, updateFunction)
 
-    @Suppress("NOTHING_TO_INLINE")
     /**
      * Create a property with a custom update and notify functions.
      * @param initialValue initial value of the property
@@ -119,6 +118,7 @@ public open class PropertyDelegate(
      * @param notifyFunction the notify function
      * @param updateFunction the update function
      */
+    @Suppress("NOTHING_TO_INLINE")
     protected inline fun <T> updatingPropertyWithOldValue(
         initialValue: T,
         noinline notifyFunction: ((T) -> Unit)? = null,

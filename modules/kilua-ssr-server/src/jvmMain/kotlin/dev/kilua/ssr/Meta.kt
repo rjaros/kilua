@@ -229,7 +229,7 @@ public fun Meta.toHtml(): String {
             append(robots.toHtml())
         }
         if (customMeta != null && customMeta.isNotEmpty()) {
-            customMeta.forEach { (name, value) ->
+            customMeta.forEach { [name, value] ->
                 append("    <meta name=\"$name\" content=\"$value\">\n")
             }
         }

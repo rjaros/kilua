@@ -110,7 +110,7 @@ class App : Application() {
                             Mode.All -> state.allListIndexed()
                             Mode.Active -> state.activeListIndexed()
                             Mode.Completed -> state.completedListIndexed()
-                        }.forEach { (index, todo) ->
+                        }.forEach { [index, todo] ->
                             li(className = if (todo.completed) "completed" else null) {
                                 lateinit var edit: Text
                                 div("view") {

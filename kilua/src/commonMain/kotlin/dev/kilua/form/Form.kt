@@ -41,7 +41,6 @@ import kotlinx.coroutines.flow.*
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
-import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
@@ -297,7 +296,6 @@ public class Form<K : Any>(
      */
     private var dataSet: Boolean = false
 
-    @OptIn(ExperimentalSerializationApi::class)
     private val jsonInstance: Json? = serializer?.let {
         Json(
             from = (Serialization.customConfiguration ?: Json.Default)
@@ -305,7 +303,7 @@ public class Form<K : Any>(
             encodeDefaults = true
             explicitNulls = false
             serializersModule = serializersModule.overwriteWith(SerializersModule {
-                customSerializers?.forEach { (kclass, serializer) ->
+                customSerializers?.forEach { [kclass, serializer] ->
                     contextual(kclass.cast(), serializer.cast<KSerializer<Any>>())
                 }
             })
@@ -773,7 +771,7 @@ public class Form<K : Any>(
      * Returns the first invalid control on the form.
      */
     public fun getFirstInvalidFormControl(): FormControl<*>? {
-        return fields.mapNotNull { (key, control) ->
+        return fields.mapNotNull { [key, control] ->
             @Suppress("UNCHECKED_CAST")
             val fieldsParams = (fieldsParams[key] as FieldParams<*, FormControl<*>>)
             val required = control.required ?: false

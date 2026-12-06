@@ -27,14 +27,10 @@ package dev.kilua.externals.leaflet.layer.overlay
 import dev.kilua.externals.leaflet.geo.LatLng
 import dev.kilua.externals.leaflet.geometry.Point
 import dev.kilua.externals.leaflet.layer.Layer
-import dev.kilua.externals.leaflet.layer.Layer.InteractiveLayerOptions
 import dev.kilua.externals.leaflet.layer.overlay.DivOverlay.DivOverlayOptions
 import dev.kilua.externals.leaflet.map.LeafletMap
 import web.dom.DocumentFragment
 import web.html.HTMLElement
-import kotlin.js.JsAny
-import kotlin.js.JsModule
-import kotlin.js.definedExternally
 
 public open external class DivOverlay<T : DivOverlayOptions>(
     options: DivOverlayOptions = definedExternally,

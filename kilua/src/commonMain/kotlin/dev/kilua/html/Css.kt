@@ -821,7 +821,6 @@ public open class Color(protected val color: String? = null) {
          * @param color color in hex format
          */
         @Suppress("MagicNumber")
-        @OptIn(ExperimentalStdlibApi::class)
         public fun hex(color: Int): Color {
             return Color("#" + color.toHexString().takeLast(6))
         }
@@ -831,7 +830,6 @@ public open class Color(protected val color: String? = null) {
          * @param color color in hex format
          */
         @Suppress("MagicNumber")
-        @OptIn(ExperimentalStdlibApi::class)
         public fun hex(color: Long): Color {
             return Color("#" + color.toHexString().takeLast(8))
         }

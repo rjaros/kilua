@@ -50,7 +50,9 @@ import dev.kilua.tabulator.PaginationMode
 import dev.kilua.tabulator.TabulatorOptions
 import dev.kilua.tabulator.tabulatorRemote
 import dev.kilua.types.KFile
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
@@ -111,6 +113,9 @@ class App : Application() {
                 } catch (e: MySecondException) {
                     console.log("MySecondException: ${e.message}")
                 } catch (e: Exception) {
+                    if (e is CancellationException) {
+                        ensureActive()
+                    }
                     console.log("Exception: ${e.message}")
                 }
                 val result = pingService.getDataResult(1, "")

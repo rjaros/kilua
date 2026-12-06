@@ -25,12 +25,8 @@
 package dev.kilua.externals.leaflet.layer.overlay
 
 import dev.kilua.externals.leaflet.geo.LatLngBounds
-import dev.kilua.externals.leaflet.layer.overlay.ImageOverlay.ImageOverlayOptions
 import js.array.ReadonlyArray
 import web.html.HTMLVideoElement
-import kotlin.js.JsModule
-import kotlin.js.JsString
-import kotlin.js.definedExternally
 
 public open external class VideoOverlay : ImageOverlay<VideoOverlay.VideoOverlayOptions, HTMLVideoElement> {
 
