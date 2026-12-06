@@ -24,13 +24,10 @@
 
 package dev.kilua.externals
 
+import js.array.ReadonlyArray
 import js.date.Date
 import js.numbers.JsInt
 import web.html.HTMLElement
-import js.array.JsArray
-import js.array.ReadonlyArray
-import kotlin.js.JsAny
-import kotlin.js.JsModule
 
 /**
  * Tempus Dominus restrictions configuration.

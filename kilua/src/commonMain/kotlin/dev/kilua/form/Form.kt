@@ -648,12 +648,12 @@ public class Form<K : Any>(
             val isEmptyWhenRequired = (control.getValue() == null || control.value == false)
                     && control.visible && required
             val requiredMessage = if (isEmptyWhenRequired) requiredMessage else null
-            val (isInvalid, validMessage, invalidMessage) = if (fieldsParams.validator != null) {
+            val [isInvalid, validMessage, invalidMessage] = if (fieldsParams.validator != null) {
                 val isInvalid = control.visible && !fieldsParams.validator.invoke(control)
                 val invalidMessage = if (isInvalid) invalidMessage else null
                 Triple(isInvalid, null, invalidMessage)
             } else if (fieldsParams.validatorWithMessage != null) {
-                val (result, message) = fieldsParams.validatorWithMessage.invoke(control)
+                val [result, message] = fieldsParams.validatorWithMessage.invoke(control)
                 val isInvalid = control.visible && !result
                 val invalidMessage = if (isInvalid) (message ?: invalidMessage) else null
                 val validMessage = if (!isInvalid) message else null
@@ -789,7 +789,7 @@ public class Form<K : Any>(
                     null
                 }
             } else if (fieldsParams.validatorWithMessage != null) {
-                val (result, _) = fieldsParams.validatorWithMessage.invoke(control)
+                val [result, _] = fieldsParams.validatorWithMessage.invoke(control)
                 val isInvalid = control.visible && !result
                 if (isInvalid) {
                     control
