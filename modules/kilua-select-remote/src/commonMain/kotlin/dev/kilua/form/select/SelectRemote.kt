@@ -22,12 +22,7 @@
 
 package dev.kilua.form.select
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import dev.kilua.core.IComponent
 import dev.kilua.rpc.CallAgent
 import dev.kilua.rpc.RpcSerialization
@@ -36,12 +31,13 @@ import dev.kilua.rpc.SimpleRemoteOption
 import dev.kilua.utils.KiluaScope
 import dev.kilua.utils.StringPair
 import js.json.stringify
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import web.console.console
 import web.http.Request
-import kotlin.js.toJsString
-import kotlin.js.unsafeCast
 
 /**
  * Creates [Select] component with a remote data source, returning a reference.
@@ -191,7 +187,7 @@ internal suspend fun <T : Any> getOptionsForSelectRemote(
     stateFunction: (() -> String)?,
     requestFilter: (suspend Request.() -> Unit)?,
 ): List<StringPair> {
-    val (url, method) = serviceManager.requireCall(function)
+    val [url, method] = serviceManager.requireCall(function)
     val callAgent = CallAgent()
     val state = stateFunction?.invoke()?.let { stringify(it.toJsString()) }
     return try {
@@ -207,6 +203,9 @@ internal suspend fun <T : Any> getOptionsForSelectRemote(
             it.value to (it.text ?: it.value)
         }
     } catch (e: Exception) {
+        if (e is CancellationException) {
+            currentCoroutineContext().ensureActive()
+        }
         console.error(e.message)
         emptyList()
     }
