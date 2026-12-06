@@ -109,14 +109,14 @@ class PingService(private val call: ApplicationCall) : IPingService {
         println(state)
         println(call.request.headers.get("X-My-Header"))
         return listOf("pl" to "Poland", "uk" to "United Kingdom", "us" to "United States of America")
-            .filter { (code, name) ->
+            .filter { [code, name] ->
                 val searchCondition = search?.let { name.startsWith(it, ignoreCase = true) }
                 if (initial != null) {
                     code == initial || searchCondition ?: false
                 } else {
                     searchCondition ?: true
                 }
-            }.map { (code, name) ->
+            }.map { [code, name] ->
                 RemoteOption(code, name)
             }
     }

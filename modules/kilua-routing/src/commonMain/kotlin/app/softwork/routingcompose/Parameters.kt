@@ -69,7 +69,7 @@ public class Parameters private constructor(public val raw: String, public val m
         }
 
         public fun from(parameters: Map<String, List<String>>): Parameters {
-            val raw = parameters.entries.flatMap { (key, values) ->
+            val raw = parameters.entries.flatMap { [key, values] ->
                 values.mapNotNull {
                     if (it.isEmpty()) null else "$key=$it"
                 }

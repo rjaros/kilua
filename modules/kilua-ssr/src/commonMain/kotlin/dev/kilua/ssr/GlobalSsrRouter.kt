@@ -262,7 +262,7 @@ internal class SsrRouter(
             } else if (req.method == "PATCH") {
                 res.statusCode = 200
                 res.setHeader("Content-Type", "text/plain")
-                val sitemap = RoutingModel.global.pathList().map { (path, meta) ->
+                val sitemap = RoutingModel.global.pathList().map { [path, meta] ->
                     meta?.sitemap?.let {
                         it.copy(loc = it.loc ?: path)
                     } ?: Sitemap(loc = path)
