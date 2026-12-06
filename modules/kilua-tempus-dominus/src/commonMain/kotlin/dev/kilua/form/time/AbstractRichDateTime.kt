@@ -53,8 +53,7 @@ import kotlinx.datetime.LocalDate
 import web.dom.document
 import web.events.Event
 import web.events.EventType
-import web.events.addEventListener
-import web.events.removeEventListener
+import web.events.addEventHandler
 import kotlin.js.JsAny
 import kotlin.js.toJsString
 import kotlin.js.unsafeCast
@@ -160,6 +159,7 @@ public abstract class AbstractRichDateTime(
 ) : Div(className, id, renderConfig = renderConfig), IAbstractRichDateTime {
 
     private val initialFormat: String = format
+    private var themeEventUnsubscribe: (() -> Unit)? = null
 
     public override var format: String by updatingProperty(format) {
         refresh()
@@ -581,26 +581,20 @@ public abstract class AbstractRichDateTime(
             this.keyboardNavigation = keyboardNavigation
         }
 
-    /**
-     * The refresh callback used by the theme change event handler.
-     */
-    protected var refreshCallback: (Event) -> Unit = {
-        refresh()
-    }
-
     override fun onInsert() {
         initializeTempusDominus()
         if (renderConfig.isDom) {
-            document.addEventListener(EventType<Event>("kilua.theme.changed"), refreshCallback)
+            themeEventUnsubscribe = document.addEventHandler(EventType<Event>("kilua.theme.changed")) {
+                refresh()
+            }
         }
     }
 
     override fun onRemove() {
         tempusDominusInstance?.dispose()
         tempusDominusInstance = null
-        if (renderConfig.isDom) {
-            document.removeEventListener(EventType<Event>("kilua.theme.changed"), refreshCallback)
-        }
+        themeEventUnsubscribe?.invoke()
+        themeEventUnsubscribe = null
     }
 
     /**

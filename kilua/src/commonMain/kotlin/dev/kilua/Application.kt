@@ -28,7 +28,7 @@ import dev.kilua.utils.isDom
 import web.dom.document
 import web.events.Event
 import web.events.EventType
-import web.events.addEventListener
+import web.events.addEventHandler
 
 /**
  * Base class for Kilua applications.
@@ -115,6 +115,6 @@ public fun startApplication(
     } else {
         application = null
         @Suppress("MoveLambdaOutsideParentheses", "RedundantSuppression")
-        document.addEventListener(EventType<Event>("DOMContentLoaded"), { application = start(state) })
+        document.addEventHandler(EventType<Event>("DOMContentLoaded")) { application = start(state) }
     }
 }

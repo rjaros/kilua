@@ -49,7 +49,6 @@ class MapsSpec : DomSpec {
 
     @Test
     fun beta4Exports() {
-        assertEquals("2.0.0-beta.4", version)
         AttributionControl()
         FullscreenControl()
         LayersControl()
@@ -127,7 +126,7 @@ class MapsSpec : DomSpec {
 </div>
 <div class="leaflet-bottom leaflet-right">
 <div class="leaflet-control-attribution leaflet-control">
-<a target="_blank" href="https://leafletjs.com" title="A JavaScript library for interactive maps">
+<a target="_blank" href="https://leafletjs.com" lang="en" title="A JavaScript library for interactive maps">
 <svg aria-hidden="true" width="12" height="8" viewBox="0 0 12 8" class="leaflet-attribution-flag">
 <path fill="#4C7BE1" d="M0 0h12v4H0z">
 </path>

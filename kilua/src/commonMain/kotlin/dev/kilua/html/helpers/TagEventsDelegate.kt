@@ -32,7 +32,7 @@ import dev.kilua.utils.nativeMapOf
 import web.abort.AbortController
 import web.events.Event
 import web.events.EventType
-import web.events.addEventListener
+import web.events.addEventHandler
 import web.focus.FocusEvent
 import web.html.HTMLElement
 import web.input.InputEvent
@@ -307,11 +307,11 @@ public open class TagEventsDelegateImpl<E : HTMLElement>(
         eventsAbortControllers[name]?.abort()
         val abortController = AbortController()
         eventsAbortControllers[name] = abortController
-        element.addEventListener(EventType<Event>(name), { event ->
-            listeners.forEach { (_, listener) ->
+        element.addEventHandler(EventType<Event>(name), buildAddEventListenerOptions(abortController.signal)) { event ->
+            listeners.forEach { [_, listener] ->
                 listener(event)
             }
-        }, buildAddEventListenerOptions(abortController.signal))
+        }
     }
 
     override fun removeEventListener(name: String, id: Int?) {

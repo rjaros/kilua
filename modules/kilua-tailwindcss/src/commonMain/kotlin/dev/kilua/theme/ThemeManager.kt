@@ -32,7 +32,7 @@ import web.dom.document
 import web.events.CustomEvent
 import web.events.Event
 import web.events.EventType
-import web.events.addEventListener
+import web.events.addEventHandler
 import web.storage.localStorage
 import kotlin.js.JsAny
 
@@ -93,7 +93,7 @@ public object ThemeManager {
             } else {
                 document.documentElement.classList.remove(ClassName("dark"))
             }
-            matchMedia(MediaQuery("(prefers-color-scheme: dark)")).addEventListener(EventType<Event>("change"), {
+            matchMedia(MediaQuery("(prefers-color-scheme: dark)")).addEventHandler(EventType<Event>("change"), {
                 val storedTheme = getStoredTheme() ?: Theme.Auto
                 if (storedTheme == Theme.Auto) {
                     if (getPreferredTheme() == Theme.Dark) {

@@ -2471,9 +2471,9 @@ class App : Application() {
                                 val f = { _: Event ->
                                     console.log("click $name of ${list.size}")
                                 }
-                                element.addEventListener(EventType<Event>("click"), f)
+                                val unsubscribe = element.addEventHandler(EventType<Event>("click"), f)
                                 onDispose {
-                                    element.removeEventListener(EventType<Event>("click"), f)
+                                    unsubscribe()
                                 }
                             }
                         }
@@ -2560,9 +2560,9 @@ class App : Application() {
                                     val f = { _: Event ->
                                         console.log("button2 click")
                                     }
-                                    element.addEventListener(EventType<Event>("click"), f)
+                                    val unsubscribe = element.addEventHandler(EventType<Event>("click"), f)
                                     onDispose {
-                                        element.removeEventListener(EventType<Event>("click"), f)
+                                        unsubscribe()
                                     }
                                 }
                             }

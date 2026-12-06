@@ -28,8 +28,7 @@ import androidx.compose.runtime.DisposableEffect
 import web.dom.document
 import web.events.Event
 import web.events.EventType
-import web.events.addEventListener
-import web.events.removeEventListener
+import web.events.addEventHandler
 import web.pointer.PointerEvent
 import web.window.window
 
@@ -55,8 +54,8 @@ import web.window.window
 public fun onGlobalPointerUp(callback: () -> Unit) {
     DisposableEffect(Unit) {
         val listener = { _: Event -> callback() }
-        document.addEventListener(EventType<PointerEvent>(POINTER_UP), listener)
-        onDispose { document.removeEventListener(EventType<PointerEvent>(POINTER_UP), listener) }
+        val unsubscribe = document.addEventHandler(EventType<PointerEvent>(POINTER_UP), listener)
+        onDispose { unsubscribe() }
     }
 }
 
@@ -86,7 +85,7 @@ public fun onGlobalWindowSize(callback: (width: Int, height: Int) -> Unit) {
         val listener = { _: Event ->
             callback(window.innerWidth, window.innerHeight)
         }
-        window.addEventListener(EventType<Event>(RESIZE), listener)
-        onDispose { window.removeEventListener(EventType<Event>(RESIZE), listener) }
+        val unsubscribe = window.addEventHandler(EventType<Event>(RESIZE), listener)
+        onDispose { unsubscribe() }
     }
 }
