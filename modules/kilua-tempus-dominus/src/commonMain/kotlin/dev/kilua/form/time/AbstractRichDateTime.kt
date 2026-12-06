@@ -674,8 +674,8 @@ public abstract class AbstractRichDateTime(
                     this.meta = component.meta!!
                 }
                 this.restrictions = obj {
-                    if (component.minDate != null) this.minDate = component.minDate!!.toDate()
-                    if (component.maxDate != null) this.maxDate = component.maxDate!!.toDate()
+                    if (component.minDate != null) this.minDate = component.minDate!!.toString()
+                    if (component.maxDate != null) this.maxDate = component.maxDate!!.toString()
                     if (!component.enabledDates.isNullOrEmpty()) this.enabledDates =
                         component.enabledDates!!.map { it.toDate() }.toJsArray()
                     if (!component.disabledDates.isNullOrEmpty()) this.disabledDates =

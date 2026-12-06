@@ -36,8 +36,8 @@ import kotlin.js.JsModule
  * Tempus Dominus restrictions configuration.
  */
 public external class TempusDominusRestrictions : JsAny {
-    public var minDate: Date
-    public var maxDate: Date
+    public var minDate: String
+    public var maxDate: String
     public var disabledDates: ReadonlyArray<Date>
     public var enabledDates: ReadonlyArray<Date>
     public var daysOfWeekDisabled: ReadonlyArray<JsInt>
