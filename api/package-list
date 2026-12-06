@@ -74,6 +74,7 @@ dev.kilua.externals.leaflet.layer.overlay
 dev.kilua.externals.leaflet.layer.tile
 dev.kilua.externals.leaflet.layer.vector
 dev.kilua.externals.leaflet.map
+dev.kilua.externals.leaflet.map.handler
 dev.kilua.maps
 module:kilua-lucide
 dev.kilua
