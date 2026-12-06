@@ -1,5 +1,5 @@
 [versions]
-kilua = "0.0.37-RC"
+kilua = "0.0.37"
 kotlin = "2.5.0"
 compose = "1.13.0"
 dokka = "2.3.0"
