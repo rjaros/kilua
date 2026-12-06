@@ -676,7 +676,7 @@ public class Form<K : Any>(
         } else {
             validation
         }
-        validation.fieldsValidations.forEach { [key, fieldValidation] ->
+        validationWithValidator.fieldsValidations.forEach { [key, fieldValidation] ->
             getControl(key)?.customValidity = fieldValidation.invalidMessage
         }
         if (updateState) _mutableValidationStateFlow.value = validationWithValidator

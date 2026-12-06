@@ -252,7 +252,9 @@ public abstract class AbstractRichDateTime(
     /**
      * The component custom validity message.
      */
-    public open var customValidity: String? by updatingProperty()
+    public open var customValidity: String? by updatingProperty {
+        inputText?.customValidity = it
+    }
 
     public override var daysOfWeekDisabled: List<Int>? by updatingProperty {
         refresh()
