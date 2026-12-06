@@ -390,7 +390,7 @@ public open class Select(
         } else if (value == null && elementNullable == null) {
             // first option value is automatically mapped if nothing is selected and element is null
             findAllOptions().firstOrNull()?.let { option ->
-                (if (option.value == SELECT_EMPTY_VALUE) null else option.value) ?: option.label
+                if (option.value == SELECT_EMPTY_VALUE) null else (option.value ?: option.label)
             }
         } else if (elementNullable?.value != SELECT_EMPTY_VALUE) {
             // a selected value if not an empty option
@@ -453,7 +453,7 @@ public fun IComponent.selectRef(
     setup: @Composable ISelect.() -> Unit = {}
 ): Select {
     val component = remember { Select(value, multiple, size, name, disabled, required, className, id, renderConfig) }
-    LaunchedEffect(component.componentId) {
+    LaunchedEffect(component.componentId, options) {
         component.onInsert()
     }
     ComponentNode(component, {
@@ -503,7 +503,7 @@ public fun IComponent.select(
     setup: @Composable ISelect.() -> Unit = {}
 ) {
     val component = remember { Select(value, multiple, size, name, disabled, required, className, id, renderConfig) }
-    LaunchedEffect(component.componentId) {
+    LaunchedEffect(component.componentId, options) {
         component.onInsert()
     }
     ComponentNode(component, {
