@@ -22,12 +22,7 @@
 
 package dev.kilua.form
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.ProvidableCompositionLocal
-import androidx.compose.runtime.compositionLocalOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.*
 import dev.kilua.compose.ComponentNode
 import dev.kilua.core.IComponent
 import dev.kilua.core.RenderConfig
@@ -36,26 +31,13 @@ import dev.kilua.html.Tag
 import dev.kilua.html.helpers.PropertyListBuilder
 import dev.kilua.state.WithStateFlow
 import dev.kilua.types.KFile
-import dev.kilua.utils.KiluaScope
-import dev.kilua.utils.Serialization
+import dev.kilua.utils.*
 import dev.kilua.utils.Serialization.toObj
-import dev.kilua.utils.cast
-import dev.kilua.utils.jsGet
-import dev.kilua.utils.jsSet
-import dev.kilua.utils.keys
-import dev.kilua.utils.nativeMapOf
-import dev.kilua.utils.obj
-import dev.kilua.utils.toJsAny
-import dev.kilua.utils.toKebabCase
 import js.json.parse
 import js.json.stringify
 import js.numbers.JsNumbers.toJsDouble
 import js.numbers.JsNumbers.toJsInt
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.launchIn
-import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.*
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.LocalTime
@@ -68,10 +50,6 @@ import kotlinx.serialization.modules.overwriteWith
 import kotlinx.serialization.serializer
 import web.html.HTMLFormElement
 import web.window.WindowName
-import kotlin.js.JsAny
-import kotlin.js.toJsBoolean
-import kotlin.js.toJsString
-import kotlin.js.unsafeCast
 import kotlin.reflect.KClass
 import kotlin.reflect.KProperty1
 
@@ -663,7 +641,7 @@ public class Form<K : Any>(
     @Suppress("ComplexMethod")
     public fun validate(updateState: Boolean = true): Boolean {
         checkValidity()
-        val fieldsValidations = fields.map { (key, control) ->
+        val fieldsValidations = fields.map { [key, control] ->
             @Suppress("UNCHECKED_CAST")
             val fieldsParams = (fieldsParams[key] as FieldParams<*, FormControl<*>>)
             val required = control.required ?: false
@@ -698,7 +676,7 @@ public class Form<K : Any>(
         } else {
             validation
         }
-        validation.fieldsValidations.forEach { (key, fieldValidation) ->
+        validation.fieldsValidations.forEach { [key, fieldValidation] ->
             getControl(key)?.customValidity = fieldValidation.invalidMessage
         }
         if (updateState) _mutableValidationStateFlow.value = validationWithValidator

@@ -798,7 +798,7 @@ internal fun IDiv.commonRichDateTime(
         disabled = disabled,
         required = required,
         id = id,
-        className = "form-control" % inputClassName
+        className = inputClassName
     ) {
         visible(!inline)
         attribute("data-td-target", "#$bindId")

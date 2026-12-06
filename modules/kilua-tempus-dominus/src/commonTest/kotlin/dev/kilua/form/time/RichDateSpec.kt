@@ -42,7 +42,7 @@ class RichDateSpec : DomSpec {
             }
             assertEqualsHtml(
                 """<div class="input-group kilua-td" id="kilua_tempus_dominus_rd_0" data-td-target-input="nearest" data-td-target-toggle="nearest">
-<input class="form-control" type="text" name="date" data-td-target="#kilua_tempus_dominus_rd_0">
+<input type="text" name="date" data-td-target="#kilua_tempus_dominus_rd_0">
 <span class="input-group-text form-control" data-td-target="#kilua_tempus_dominus_rd_0" data-td-toggle="datetimepicker" tabindex="0" role="button" aria-label="Select" style="max-width: 43px;">
 <i class="fas fa-calendar-alt">
 </i>
@@ -67,7 +67,7 @@ class RichDateSpec : DomSpec {
             }
             assertEqualsHtml(
                 """<div class="input-group kilua-td" id="kilua_tempus_dominus_rd_0" data-td-target-input="nearest" data-td-target-toggle="nearest">
-<input class="form-control" type="text" name="date" data-td-target="#kilua_tempus_dominus_rd_0">
+<input type="text" name="date" data-td-target="#kilua_tempus_dominus_rd_0">
 <span class="input-group-text form-control" data-td-target="#kilua_tempus_dominus_rd_0" data-td-toggle="datetimepicker" tabindex="0" role="button" aria-label="Select" style="max-width: 43px;">
 <i class="fas fa-calendar-alt">
 </i>
