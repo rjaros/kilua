@@ -72,6 +72,8 @@ internal data class Tab(
     val label: String? = null,
     val icon: String? = null,
     val closable: Boolean = false,
+    val title: String? = null,
+    val className: String? = null,
     val content: @Composable IDiv.() -> Unit
 )
 
@@ -79,49 +81,25 @@ internal data class Tab(
  * Tab panel component.
  */
 public interface ITabPanel : ITag<HTMLDivElement> {
-    //
-    // Additional functions are required because @Composable functions
-    // can't have default parameters.
-    //
 
     public var activeIndex: Int
 
     /**
      * Adds a tab.
      * @param label the label of the tab
-     * @param content the content of the tab
-     */
-    @Composable
-    public fun tab(
-        label: String,
-        content: @Composable IDiv.() -> Unit
-    )
-
-    /**
-     * Adds a tab.
-     * @param label the label of the tab
-     * @param icon the icon of the tab
-     * @param content the content of the tab
-     */
-    @Composable
-    public fun tab(
-        label: String,
-        icon: String,
-        content: @Composable IDiv.() -> Unit
-    )
-
-    /**
-     * Adds a tab.
-     * @param label the label of the tab
      * @param icon the icon of the tab
      * @param closable determines if the tab is closable
+     * @param title the title of the tab
+     * @param className the CSS class name of the tab
      * @param content the content of the tab
      */
     @Composable
     public fun tab(
-        label: String?,
-        icon: String?,
-        closable: Boolean,
+        label: String? = null,
+        icon: String? = null,
+        closable: Boolean = false,
+        title: String? = null,
+        className: String? = null,
         content: @Composable IDiv.() -> Unit
     )
 }
@@ -149,36 +127,10 @@ public open class TabPanel(
     /**
      * Adds a tab.
      * @param label the label of the tab
-     * @param content the content of the tab
-     */
-    @Composable
-    public override fun tab(
-        label: String,
-        content: @Composable IDiv.() -> Unit
-    ) {
-        tab(label, null, false, content)
-    }
-
-    /**
-     * Adds a tab.
-     * @param label the label of the tab
-     * @param icon the icon of the tab
-     * @param content the content of the tab
-     */
-    @Composable
-    public override fun tab(
-        label: String,
-        icon: String,
-        content: @Composable IDiv.() -> Unit
-    ) {
-        tab(label, icon, false, content)
-    }
-
-    /**
-     * Adds a tab.
-     * @param label the label of the tab
      * @param icon the icon of the tab
      * @param closable determines if the tab is closable
+     * @param title the title of the tab
+     * @param className the CSS class name of the tab
      * @param content the content of the tab
      */
     @Composable
@@ -186,11 +138,13 @@ public open class TabPanel(
         label: String?,
         icon: String?,
         closable: Boolean,
+        title: String?,
+        className: String?,
         content: @Composable IDiv.() -> Unit
     ) {
         val tabId = remember { idCounter++ }
         commentNode("tid=$tabId")
-        val tab = Tab(label, icon, closable, content)
+        val tab = Tab(label, icon, closable, title, className, content)
         if (tabs[tabId] != tab) {
             tabs[tabId] = tab
         }
@@ -342,7 +296,8 @@ private fun ITabPanel.setupTabPanel(
                         val navLinkClassNameWithIcon = if (tab.label != null && tab.icon != null ||
                             tab.icon == null && tab.closable
                         ) "$navLinkClassName k-icon-link" else navLinkClassName
-                        button(tab.label, tab.icon, className = navLinkClassNameWithIcon) {
+                        button(tab.label, tab.icon, className = navLinkClassNameWithIcon % tab.className) {
+                            if (tab.title != null) title(tab.title)
                             id("$tabPanelId-tab-$index")
                             role("tab")
                             attribute("aria-selected", (index == component.activeIndexState).toString())
